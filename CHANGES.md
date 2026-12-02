@@ -1,11 +1,18 @@
 # Changes to TriFlow in this fork (ADPNCL 1.0, section 3.4)
 
-This fork (github.com/IgorAherne/triflow) of TriFlow (github.com/lihcxr/TriFlow, commit 873a2cd) carries
-the changes below, made for Spellcast3D. Every modification here is derived from TriFlow, the Covered Software
-provided by its Contributor, Haoxuan Li (Copyright (c) 2026 Haoxuan Li), under the Automotive Development Public
-Non-Commercial License v1.0 (LICENSE). Each changed file says so near its top ("Changed by Spellcast3D (date): ...")
-and keeps its original notice; this file documents the differences and the date of each, as section 3.4 (a) asks,
-and is what is provided to the Contributor under section 3.4 (b).
+The ROCm fork is github.com/visualizedigital/triflow, branch `rocm`. It derives from Igor Aherne's
+Spellcast3D fork (github.com/IgorAherne/triflow, commit `5cf7f00`), itself derived from TriFlow
+(github.com/lihcxr/TriFlow, commit `873a2cd`). The modifications derive from the Covered Software by
+Haoxuan Li (Copyright (c) 2026 Haoxuan Li), under the Automotive Development Public Non-Commercial License
+v1.0 (LICENSE). The dated entries document the differences for section 3.4(a). The ROCm owner must provide
+the modified source and this supplement to the Contributor identified in Exhibit A under section 3.4(b).
+The November entries record the upstream Spellcast3D fork's work. The December entries record the ROCm fork's work.
+
+## 2026-12-01 - CHANGES.md: identify the ROCm fork and its modifications
+
+Corrected the fork address and identified the parent revision and the authorship of the two sets of
+changes. The upstream Spellcast3D release notice describes that project's own contributor delivery.
+This entry records the ROCm documentation change. The owner keeps the ROCm delivery record separately.
 
 ## 2026-12-01 - triflow/models/rocm_sparse.py: inference on AMD GPUs (Spellcast3D)
 
