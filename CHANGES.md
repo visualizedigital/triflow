@@ -7,6 +7,20 @@ Non-Commercial License v1.0 (LICENSE). Each changed file says so near its top ("
 and keeps its original notice; this file documents the differences and the date of each, as section 3.4 (a) asks,
 and is what is provided to the Contributor under section 3.4 (b).
 
+## 2026-12-01 - triflow/models/rocm_sparse.py: inference on AMD GPUs (Spellcast3D)
+
+Added a flex_gemm implementation of the stride-one convolutions used by the released models. The ROCm launcher
+binds it to TRELLIS' flow and Direct3D-S2's two VAEs before model construction. Both retain their original sparse
+tensor operations and checkpoint parameter names. The VAE maps TorchSparse's x-fastest kernel taps into
+flex_gemm's weight layout and adds bias after the half-precision product. The flow keeps spconv's fused inference
+bias in float32. The nested repositories are unchanged. Why: the pinned CUDA sparse libraries have
+no gfx1201 build. Numerical and mesh validation are tracked in Spellcast3D's rocm-tests/reports/retopo.md.
+
+## 2026-12-01 - triflow/datasets/mesh.py: defer the debug renderer (Spellcast3D)
+
+The NVV and SDF visualization methods now import their render functions when called. The dummy inference dataset
+can load on a headless machine without pyglet's GLU library. The visualization methods call the original renderer.
+
 ## 2026-11-03 - triflow/utils/mesh_reconstruction.py: small holes closed (Spellcast3D)
 
 `topology_flow2mesh_QEM` gained `fill_holes_up_to` (default 6): after pyfqmr's simplification and before the normals

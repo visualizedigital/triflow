@@ -1,6 +1,7 @@
 # Copyright (c) 2026 Haoxuan Li.
 # Licensed under the Automotive Development Public Non-Commercial License v1.0.
 # See LICENSE for details.
+# Changed by Spellcast3D (2026-12-01): load the debug renderer only when visualizing a batch; see CHANGES.md.
 
 import json
 from pathlib import Path
@@ -11,11 +12,6 @@ from torch.utils.data import Dataset
 from torch.utils.data.dataloader import default_collate
 
 from triflow.utils.mesh_processing import process_one_mesh
-from triflow.utils.render import (
-    render_occ_color_grid,
-    render_occ_dir_grid,
-    render_sdf_grid,
-)
 from triflow.utils.sparse_voxel import (
     create_meshgrid,
     get_coords_coarse2fine,
@@ -328,6 +324,8 @@ class MeshDataset(Dataset):
         Quadrants are: raw occupancy + direction (top-left), direction-only
         (top-right), magnitude (bottom-left), target position (bottom-right).
         """
+        from triflow.utils.render import render_occ_color_grid, render_occ_dir_grid
+
         color, depth = render_occ_dir_grid(grid)
 
         grid_dir, grid_norm = self.to_dir_norm(grid)
@@ -365,6 +363,8 @@ class MeshDataset(Dataset):
         Accepts either a full fine-resolution SDF (``sdf_fine``) or a coarse
         ``sdf_coarse2fine`` that is expanded on-the-fly.
         """
+        from triflow.utils.render import render_sdf_grid
+
         if "sdf_fine" in batch["data"]:
             sdf_fine = batch["data"]["sdf_fine"].cpu().numpy()  # (N, ratio^3)
             occ_fine = batch["data"]["occ_fine"].cpu().numpy()  # (N, 4)
